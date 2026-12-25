@@ -1,19 +1,313 @@
 @import "tailwindcss";
 
+@theme {
+  --font-display: "Montserrat", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+}
+
 @layer base {
   body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    color: #0f172a;
     background-color: #ffffff;
-    color: #001b3a;
     -webkit-font-smoothing: antialiased;
   }
 }
 
-.font-display {
-  font-family: 'Montserrat', sans-serif;
+/* Transisi halaman & progress bar */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.font-gothic {
-  font-family: 'Pirata One', 'UnifrakturCook', serif;
-  letter-spacing: 0.03em;
+@keyframes routeProgress {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleX(0.85);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* Animasi Logo bar.movie + Pesawat Mengorbit */
+@keyframes dotCorePulse {
+  0% {
+    transform: scale(0.4);
+    box-shadow: 0 0 0 0 rgba(223, 181, 91, 0.9);
+  }
+  35% {
+    transform: scale(1.85);
+    box-shadow: 0 0 14px 4px rgba(223, 181, 91, 0.85);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(223, 181, 91, 0);
+  }
+}
+
+@keyframes textEmergeLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(18px) scaleX(0.25);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes textEmergeRight {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px) scaleX(0.25);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes planeOrbit {
+  0% {
+    opacity: 0;
+    transform: translate(-60px, 10px) rotate(-15deg) scale(0.6);
+    z-index: 20;
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-15px, 14px) rotate(-5deg) scale(1.05);
+    z-index: 20;
+  }
+  38% {
+    opacity: 1;
+    transform: translate(60px, 5px) rotate(-40deg) scale(1.1);
+    z-index: 20;
+  }
+  55% {
+    opacity: 0.95;
+    transform: translate(46px, -15px) rotate(-145deg) scale(0.85);
+    z-index: 0;
+  }
+  74% {
+    opacity: 0.9;
+    transform: translate(-38px, -15px) rotate(-195deg) scale(0.8);
+    z-index: 0;
+  }
+  90% {
+    opacity: 0.6;
+    transform: translate(-62px, 0px) rotate(-265deg) scale(0.75);
+    z-index: 15;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-42px, 11px) rotate(-325deg) scale(0.5);
+    z-index: 15;
+  }
+}
+
+@keyframes orbitRingFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-8deg);
+  }
+  30% {
+    opacity: 0.55;
+    transform: scale(1) rotate(-8deg);
+  }
+  80% {
+    opacity: 0.35;
+    transform: scale(1.03) rotate(-8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06) rotate(-8deg);
+  }
+}
+
+/* =========================================================
+   ANIMASI AVENGERS VS DOCTOR DOOM (TENGAH ATAS HOME)
+   ========================================================= */
+@keyframes doomBackdropFade {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Emblem Avengers "A": Muncul megah di tengah, lalu bergeser ke kiri menghadapi Doom */
+@keyframes avengersSideClash {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(0.45);
+  }
+  14% {
+    opacity: 1;
+    transform: translateX(0) scale(1.08);
+  }
+  24%, 38% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  48% {
+    opacity: 1;
+    transform: translateX(-88px) scale(0.88);
+  }
+  53% {
+    transform: translateX(-76px) scale(0.92);
+  }
+  58%, 85% {
+    opacity: 1;
+    transform: translateX(-84px) scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-110px) scale(0.82);
+  }
+}
+
+/* Medali Doctor Doom: Muncul dari portal hijau di kanan & berbenturan di tengah */
+@keyframes doomSideClash {
+  0%, 36% {
+    opacity: 0;
+    transform: translateX(140px) scale(0.4);
+  }
+  48% {
+    opacity: 1;
+    transform: translateX(88px) scale(0.94);
+  }
+  53% {
+    transform: translateX(76px) scale(0.96);
+  }
+  58%, 85% {
+    opacity: 1;
+    transform: translateX(84px) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(110px) scale(0.82);
+  }
+}
+
+/* Gelombang benturan energi di titik tengah saat Avengers & Doom bertemu */
+@keyframes clashShockwave {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+
+@keyframes doomShardFly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(1.1);
+  }
+}
+
+/* Lencana judul AVENGERS • DOOMSDAY di bawah benturan */
+@keyframes clashBannerRise {
+  0%, 44% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+  }
+  54%, 84% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.95);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-route-bar {
+  transform-origin: left;
+  animation: routeProgress 0.55s ease-out forwards;
+}
+
+.animate-dot-core {
+  animation: dotCorePulse 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-emerge-left {
+  transform-origin: right center;
+  animation: textEmergeLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-emerge-right {
+  transform-origin: left center;
+  animation: textEmergeRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-plane-orbit {
+  animation: planeOrbit 1.15s cubic-bezier(0.4, 0, 0.2, 1) 0.22s both;
+}
+
+.animate-orbit-ring {
+  animation: orbitRingFade 1.15s ease-out 0.22s both;
+}
+
+.animate-doom-backdrop {
+  animation: doomBackdropFade 4.5s ease-in-out forwards;
+}
+
+.animate-avengers-clash {
+  animation: avengersSideClash 4.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-doom-clash {
+  animation: doomSideClash 4.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-clash-wave {
+  animation: clashShockwave 1s cubic-bezier(0.16, 1, 0.3, 1) 2.05s both;
+}
+
+.animate-doom-shard {
+  animation: doomShardFly 0.95s cubic-bezier(0.16, 1, 0.3, 1) 2.05s both;
+}
+
+.animate-clash-banner {
+  animation: clashBannerRise 4.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }

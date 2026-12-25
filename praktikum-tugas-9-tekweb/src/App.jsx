@@ -1,41 +1,45 @@
-import React from 'react';
-import { Routes, Route, Outlet } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
-import About from './pages/About';
-import Contact from './pages/Contact';
 import ProductList from './pages/ProductList';
 import ProductDetail from './pages/ProductDetail';
 import UserAPI from './pages/UserAPI';
+import About from './pages/About';
+import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 
-function Layout() {
+function Layout({ children }) {
+  const location = useLocation();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname]);
+
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#001b3a]">
+    <div className="flex min-h-screen flex-col bg-white text-slate-900">
       <Navbar />
-      <main className="flex-1">
-        <Outlet />
+      <main key={location.pathname} className="animate-page-enter flex-1">
+        {children}
       </main>
       <Footer />
     </div>
   );
 }
 
-function App() {
+export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="products" element={<ProductList />} />
-        <Route path="products/:id" element={<ProductDetail />} />
-        <Route path="users" element={<UserAPI />} />
-        <Route path="about" element={<About />} />
-        <Route path="contact" element={<Contact />} />
+    <Layout>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/products" element={<ProductList />} />
+        <Route path="/products/:id" element={<ProductDetail />} />
+        <Route path="/users" element={<UserAPI />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
-      </Route>
-    </Routes>
+      </Routes>
+    </Layout>
   );
 }
-
-export default App;
